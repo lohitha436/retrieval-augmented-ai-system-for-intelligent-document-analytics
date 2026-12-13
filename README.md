@@ -1,133 +1,189 @@
-# Retrieval-Augmented AI System for Intelligent Document Analytics
+# 📄 Retrieval-Augmented AI System for Intelligent Document Analytics
 
-An AI-powered document question-answering system that uses **Retrieval-Augmented Generation (RAG)** to provide accurate, context-aware answers from user-uploaded documents.
+An AI-powered document analytics application that combines **Retrieval-Augmented Generation (RAG)** with Large Language Models (LLMs) to enable intelligent document question-answering and data analysis.
 
-## Overview
+The system allows users to upload PDF and CSV files, ask questions in natural language, retrieve relevant information, perform data analysis, generate visualizations, and receive AI-powered responses.
 
-The Retrieval-Augmented AI System allows users to upload PDF and CSV files and interact with their content through natural language queries.
+## 🚀 Features
 
-Instead of relying entirely on the language model's pre-trained knowledge, the system retrieves relevant information from uploaded documents and uses it as context to generate meaningful responses.
+### 📑 PDF Document Intelligence
+- Upload and process PDF documents.
+- Extract text from uploaded documents.
+- Split documents into smaller text chunks.
+- Generate embeddings using HuggingFace.
+- Store and retrieve document embeddings using FAISS.
+- Ask natural language questions about uploaded documents.
+- Generate context-aware answers using Ollama.
 
-The project integrates **Ollama** for locally running Large Language Models (LLMs), enabling private and efficient AI-powered document analysis.
+### 📊 CSV Data Analytics
+- Upload CSV datasets.
+- Query datasets using natural language.
+- Retrieve specific records and perform calculations.
+- Calculate averages, maximum and minimum values.
+- Generate interactive data visualizations:
+  - Bar Charts
+  - Line Charts
+  - Histograms
+  - Scatter Plots
+  - Pie Charts
 
-## Key Features
+### 🤖 AI Integration
+- Ollama-powered local language models.
+- Context-based answer generation.
+- Retrieval-based information processing.
+- Separate processing workflows for PDF and CSV queries.
 
-- **PDF Upload:** Upload and analyze PDF documents.
-- **CSV Upload:** Process structured data from CSV files.
-- **Intelligent Retrieval:** Retrieve relevant information based on user queries.
-- **Context-Aware Responses:** Generate answers using retrieved document content.
-- **Local LLM Integration:** Use Ollama to run language models locally.
-- **Document-Based Q&A:** Ask questions and receive answers grounded in uploaded content.
+### 🔊 Audio Responses
+- Convert AI-generated answers into speech using Google Text-to-Speech (gTTS).
+- Audio response playback.
+- Audio mute/unmute functionality.
 
-## Technology Stack
+## 🛠️ Technology Stack
 
-| Component | Technology |
+| Technology | Purpose |
 |---|---|
-| Programming Language | Python |
-| AI Architecture | Retrieval-Augmented Generation (RAG) |
-| LLM Runtime | Ollama |
-| Document Processing | PDF and CSV Processing |
-| Interface | Streamlit (planned) |
+| Python | Core programming language |
+| Streamlit | Interactive user interface |
+| LangChain | RAG pipeline and LLM integration |
+| FAISS | Vector similarity search |
+| HuggingFace | Text embeddings |
+| Ollama | Local language models |
+| PyPDF | PDF text extraction |
+| Pandas | CSV data processing |
+| Matplotlib | Data visualization |
+| gTTS | Text-to-speech conversion |
 
-## How It Works
-
-1. **Upload:** User uploads PDF or CSV documents.
-2. **Processing:** Extract and process the document content.
-3. **Chunking:** Divide content into smaller, manageable sections.
-4. **Retrieval:** Identify relevant content based on the user's query.
-5. **Generation:** Pass retrieved context to the Ollama-powered LLM.
-6. **Response:** Generate a context-aware answer for the user.
-
-## System Architecture
+## ⚙️ System Architecture
 
 ```text
-       User
-        |
-        v
-  Upload PDF / CSV
-        |
-        v
-  Document Processing
-        |
-        v
-    Text Chunking
-        |
-        v
-  Embedding & Indexing
-        |
-        v
-   Vector Retrieval
-        |
-   User Query
-        |
-        v
- Retrieve Relevant Context
-        |
-        v
+             USER
+               |
+       Upload PDF / CSV
+               |
+        Document Selection
+          /          \
+        PDF          CSV
+         |             |
+   Text Extraction  Data Processing
+         |             |
+    Text Chunking   Pandas Analysis
+         |
+    Embeddings
+         |
+    FAISS Vector Store
+         |
+   Relevant Information
+         |
     Ollama LLM
-        |
-        v
-  Contextual Answer
+         |
+   AI Generated Answer
+         |
+    Audio Response
 ```
 
-## Installation & Setup
+## 📂 Project Structure
 
-### Prerequisites
-- Python 3.x
-- Ollama
-- Git
+```text
+retrieval-augmented-ai-system/
+│
+├── documents/          # PDF documents
+├── vector_db/          # Vector database storage
+├── CODES/              # Supporting code files
+│
+├── rag_pipeline.py     # PDF processing and embeddings
+├── vector_store.py     # FAISS vector database
+├── ask_pdf.py          # PDF question-answering
+├── streamlit_app.py    # Main interactive application
+├── streamlit_app1.py   # Additional application version
+├── app.py              # Application script
+│
+├── requirements.txt    # Python dependencies
+└── README.md
+```
+
+## 💻 Installation & Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd <repository-folder>
+git clone https://github.com/lohitha436/retrieval-augmented-ai-system-for-intelligent-document-analytics.git
+
+cd retrieval-augmented-ai-system-for-intelligent-document-analytics
 ```
 
-### 2. Install Dependencies
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Install and Run Ollama
+### 4. Install Ollama
 
-Download Ollama from:
+Download and install Ollama:
 
 https://ollama.com/
 
-Pull a supported language model:
+Pull the required language models:
 
 ```bash
+ollama pull gemma:2b
 ollama pull llama3
 ```
 
-### 4. Run the Application
+Ensure Ollama is running before launching the application.
+
+### 5. Run the Application
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 
-## Future Enhancements
+Open the local URL displayed in the terminal to access the application.
+
+## 🎯 Applications
+
+- Academic research and document analysis.
+- Intelligent PDF question-answering.
+- Business document querying.
+- Automated CSV data analysis.
+- Data visualization and insights.
+- AI-powered information retrieval.
+
+## 🔮 Future Enhancements
 
 - Support for additional document formats.
-- Conversation history and multi-turn Q&A.
-- Source citations for generated answers.
 - Improved retrieval accuracy.
-- Multi-document search and comparison.
+- Persistent conversation history.
+- Source citations for generated answers.
+- Advanced multi-document search.
+- Enhanced data analytics capabilities.
 
-## Use Cases
+## 👥 Project Contributors
 
-- Academic document analysis.
-- Research paper summarization.
-- Business document querying.
-- Structured CSV data analysis.
-- Knowledge extraction from large documents.
+Developed collaboratively as a team project.
 
-## License
+## 📜 License
 
-This project is intended for educational and research purposes.
+This project is developed for educational and research purposes.
 
 ---
 
-**Built with Python, RAG, and Ollama.**
+⭐ If you find this project interesting, consider giving the repository a star!
